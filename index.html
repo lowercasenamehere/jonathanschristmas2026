@@ -4,8 +4,17 @@
 
 </div></section></main><footer><span class="footer-star" aria-hidden="true">✦</span><p>Jonathan’s Christmas List 2026</p><span>JONATHAN · CHRISTMAS 2026</span></footer><script type="module">
 const resolveImage=value=>{
- try{const u=new URL(value);const prefix='/jonathanswishlist/';if(u.hostname==='lowercasenamehere.github.io'&&u.pathname.startsWith(prefix))return new URL(u.pathname.slice(prefix.length),document.baseURI).href;return value;}catch{return value;}
+ try{
+  const u=new URL(value);const prefix='/jonathanschristmas2026/';
+  const path=u.hostname==='lowercasenamehere.github.io'&&u.pathname.startsWith(prefix)?u.pathname.slice(prefix.length):['jonathanschristmas.com','www.jonathanschristmas.com'].includes(u.hostname)?u.pathname.slice(1):null;
+  if(path===null)return value;
+  return new URL(/^[^/]+\.(png|jpe?g|webp)$/i.test(path)?'small/'+path+'.webp':path,document.baseURI).href;
+ }catch{return value;}
 };
+// A photo with no small copy yet shows the full-size file instead.
+document.addEventListener('error',event=>{
+ const img=event.target;const m=img.tagName==='IMG'&&img.src.match(/^(.*\/)small\/([^/]+)\.webp$/);if(m)img.src=m[1]+m[2];
+},true);
 
 const editorOrigin='https://jonathan-christmas-editor.johnshallhoob.chatgpt.site';
 try {
